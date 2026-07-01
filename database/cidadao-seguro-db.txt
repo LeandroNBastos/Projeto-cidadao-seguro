@@ -1,0 +1,49 @@
+CREATE DATABASE cidadao_seguro;
+
+use cidadao_seguro;
+
+CREATE TABLE cidadao (
+    id_cidadao INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    cpf VARCHAR(14) NOT NULL UNIQUE,
+    email VARCHAR(255) NOT NULL,
+    telefone VARCHAR(20),
+    endereco VARCHAR(255) NOT NULL,
+    data_nascimento DATE NOT NULL
+);
+
+
+CREATE TABLE agente (
+    id_agente INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    cpf VARCHAR(14) NOT NULL UNIQUE,
+    email VARCHAR(255) NOT NULL,
+    telefone VARCHAR(20),
+    matricula VARCHAR(50) NOT NULL UNIQUE,
+    cargo VARCHAR(100) NOT NULL,
+    turno VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE bairro (
+    id_bairro INT AUTO_INCREMENT PRIMARY KEY,
+    nome_bairro VARCHAR(100) NOT NULL,
+    zona VARCHAR(50) NOT NULL,
+    populacao_estimada INT,
+    observacoes TEXT
+);
+
+CREATE TABLE ocorrencia (
+    id_ocorrencia INT AUTO_INCREMENT PRIMARY KEY,
+    id_cidadao INT NOT NULL,
+    id_agente INT NOT NULL,
+    id_bairro INT NOT NULL,
+    tipo_ocorrencia VARCHAR(100) NOT NULL,
+    descricao TEXT NOT NULL,
+    data_hora DATETIME NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'Aberta',
+    
+    -- Configuração das Chaves Estrangeiras (FKs) [cite: 67]
+    FOREIGN KEY (id_cidadao) REFERENCES cidadao(id_cidadao) ON DELETE CASCADE,
+    FOREIGN KEY (id_agente) REFERENCES agente(id_agente) ON DELETE CASCADE,
+    FOREIGN KEY (id_bairro) REFERENCES bairro(id_bairro) ON DELETE CASCADE
+);
